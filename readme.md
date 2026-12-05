@@ -1,6 +1,6 @@
 # Personal CLI Tools
 
-A collection of custom, modular Bash utilities for Linux workflows.
+A collection of custom, modular Bash utilities for my Linux workflow.
 
 ## Tools Included
 
