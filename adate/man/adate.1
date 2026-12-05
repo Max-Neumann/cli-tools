@@ -1,0 +1,69 @@
+.TH ADATE 1 "December 2026" "adate 1.0.0" "User Commands"
+.SH NAME
+adate \- automatically prepend YYYY-MM-DD_ to filenames based on file timestamps
+.SH SYNOPSIS
+.B adate
+[\fB\-r\fR] [\fB\-m\fR|\fB\-c\fR|\fB\-u\fR] [\fB\-s\fR] [\fB\-d\fR] [\fB\-y\fR] [\fB\-\-force\fR] [\fB\-\-all\fR] [\fIDIRECTORY\fR]
+.br
+.B adate
+[\fB\-r\fR] [\fB\-\-all\fR] \fB\-\-scan\fR [\fIDIRECTORY\fR]
+.br
+.B adate
+[\fB\-\-config\fR | \fB\-\-whitelist\fR | \fB\-\-version\fR]
+.SH DESCRIPTION
+.B adate
+prepends the file timestamp in ISO 8601 format (\fBYYYY-MM-DD_\fR) to filenames in a given directory. By default (\fBauto\fR mode), it compares both the modification and creation (birth) timestamps and selects the earliest date.
+.PP
+Only file extensions listed in the user whitelist (\fI~/.config/adate/whitelist\fR) are processed unless \fB\-\-all\fR is specified. Hidden files and directories are ignored by default. Existing \fBYYYY-MM-DD_\fR prefixes are preserved unless \fB\-\-force\fR is explicitly passed.
+.SH OPTIONS
+.TP
+.B \-r
+Recursive mode. Process files in subdirectories as well. Prompts for confirmation if thresholds defined in config are exceeded (unless \fB\-y\fR is used).
+.TP
+.B \-m
+Force using the last modification date (\fImtime\fR).
+.TP
+.B \-c
+Force using the file creation/birth date (\fIbtime\fR). Falls back to modification date if unsupported by the filesystem.
+.TP
+.B \-u
+Undo mode. Remove an existing \fBYYYY-MM-DD_\fR prefix from filenames.
+.TP
+.B \-s
+Replace spaces in filenames with the configured separator (default: \fB-\fR) and collapse duplicate separators.
+.TP
+.B \-d
+Detailed output. Print every single renamed or modified file instead of only showing the final summary.
+.TP
+.B \-y
+Skip the safety confirmation prompt in recursive mode.
+.TP
+.B \-v, \-\-version
+Display version information and exit.
+.TP
+.B \-\-force
+Overwrite an existing \fBYYYY-MM-DD_\fR prefix with a newly calculated date.
+.TP
+.B \-\-all
+Ignore the extension whitelist and process all file types.
+.TP
+.B \-\-scan
+Analyze the directory without modifying any files and print a breakdown of pending changes. Displays a progress bar in recursive mode.
+.TP
+.B \-\-config
+Open the main configuration file (\fI~/.config/adate/config\fR) in the default system editor.
+.TP
+.B \-\-whitelist
+Open the extension whitelist file (\fI~/.config/adate/whitelist\fR) in the default system editor.
+.TP
+.B \-h, \-\-help
+Display a short usage summary and exit.
+.SH FILES
+.TP
+.I ~/.config/adate/config
+Main configuration file for default modes, safety thresholds, and separator settings.
+.TP
+.I ~/.config/adate/whitelist
+Plain-text configuration file listing allowed file extensions (one per line, case-insensitive).
+.SH AUTHOR
+Custom CLI utility.

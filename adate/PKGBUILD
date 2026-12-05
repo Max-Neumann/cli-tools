@@ -1,0 +1,15 @@
+pkgname=adate
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Automatically prepend YYYY-MM-DD_ to filenames based on file timestamps"
+arch=('any')
+url="https://github.com"
+license=('MIT')
+depends=('bash' 'coreutils' 'findutils')
+optdepends=('man-db: to read the adate manual page')
+
+package() {
+    cd "$startdir"
+    install -Dm755 "bin/adate" "$pkgdir/usr/bin/adate"
+    install -Dm644 "man/adate.1" "$pkgdir/usr/share/man/man1/adate.1"
+}
